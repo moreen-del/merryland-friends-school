@@ -1,0 +1,1485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-site-verification" content="55RvIb4MyDXDYuuvo3bO07tf7KjoZaILHshWfmTya9k" />
+    <title>MerrylandFriends School | Mairo Nne, Nyahururu</title>
+    <style>
+        /* Base Styles */
+        :root {
+            --primary: #1e6b52;
+            --secondary: #f9a826;
+            --light: #f5f5f5;
+            --dark: #333;
+            --accent: #2a9d8f;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: #f9f9f9;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo img {
+            height: 60px;
+            margin-right: 15px;
+        }
+        
+        .logo h1 {
+            font-size: 1.5rem;
+            line-height: 1.2;
+        }
+        
+        .logo span {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: normal;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--secondary);
+        }
+        
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(30, 107, 82, 0.8), rgba(30, 107, 82, 0.9)), url('https://via.placeholder.com/1920x1080') center/cover no-repeat;
+            color: white;
+            padding: 5rem 0;
+            text-align: center;
+        }
+        
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #e89a1a;
+        }
+        
+        /* Sections */
+        section {
+            padding: 4rem 0;
+        }
+        
+        section:nth-child(even) {
+            background-color: var(--light);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--primary);
+        }
+        
+        .section-title h2 {
+            font-size: 2rem;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--secondary);
+        }
+        
+        /* About Section */
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        .about-image {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        /* Programs Section */
+        .programs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .program-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .program-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .program-image {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .program-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .program-card:hover .program-image img {
+            transform: scale(1.1);
+        }
+        
+        .program-info {
+            padding: 1.5rem;
+        }
+        
+        .program-info h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Gallery Section */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+        
+        .gallery-item {
+            border-radius: 8px;
+            overflow: hidden;
+            height: 200px;
+            position: relative;
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(30, 107, 82, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+        
+        .gallery-overlay i {
+            color: white;
+            font-size: 2rem;
+        }
+        
+        /* Activities Section */
+        .activities-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+        
+        .tab-btn {
+            background: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            margin: 0 0.5rem 1rem;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .tab-btn.active {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .activities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .activity-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .activity-image {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .activity-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .activity-info {
+            padding: 1.5rem;
+        }
+        
+        .activity-info h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Contact Section */
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+        }
+        
+        .contact-info h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .contact-details {
+            margin-bottom: 2rem;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+        
+        .contact-item i {
+            color: var(--primary);
+            margin-right: 10px;
+            margin-top: 5px;
+        }
+        
+        .map {
+            height: 300px;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-top: 1rem;
+        }
+        
+        .map iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 0.8rem;
+            margin-bottom: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: inherit;
+        }
+        
+        .contact-form textarea {
+            height: 150px;
+            resize: vertical;
+        }
+        
+        .admin-section {
+            padding: 4rem 0;
+            background-color: #fff;
+        }
+        
+        .admin-container {
+            display: grid;
+            gap: 2rem;
+        }
+        
+        .admin-box {
+            background: white;
+            padding: 1.8rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 18px rgba(0, 0, 0, 0.08);
+        }
+        
+        .admin-box h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .admin-box p {
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+        
+        .admin-box form input,
+        .admin-box form select,
+        .admin-box form textarea {
+            width: 100%;
+            padding: 0.8rem;
+            margin-bottom: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-family: inherit;
+        }
+        
+        .admin-box form textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .admin-panel {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .admin-panel-item h4 {
+            margin-bottom: 0.75rem;
+            color: var(--secondary);
+        }
+        
+        .admin-output {
+            margin-top: 1.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid #eee;
+        }
+        
+        .admin-output .admin-post {
+            border: 1px solid #ddd;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            background: #fafafa;
+        }
+        
+        .admin-output .admin-post strong {
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+        
+        .admin-message {
+            color: #c0392b;
+            min-height: 1.2rem;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+        
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-col h3 {
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+        
+        .footer-col ul {
+            list-style: none;
+        }
+        
+        .footer-col ul li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-col ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-col ul li a:hover {
+            color: var(--secondary);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            color: white;
+            transition: background-color 0.3s;
+        }
+
+        /* Admin Section Styles */
+        .admin-login,
+        .admin-panel {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+        }
+
+        .admin-login h3,
+        .admin-panel h3 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .admin-login form,
+        .admin-panel form {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .admin-login input,
+        .admin-panel input,
+        .admin-panel textarea,
+        .admin-panel select {
+            width: 100%;
+            padding: 0.85rem;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-family: inherit;
+        }
+
+        .admin-panel .admin-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .admin-box {
+            background: #f8f8f8;
+            padding: 1rem;
+            border-radius: 8px;
+            min-height: 150px;
+        }
+
+        .admin-box h4 {
+            margin-bottom: 0.75rem;
+            color: var(--dark);
+        }
+
+        .admin-box p {
+            margin-bottom: 0.5rem;
+            color: #555;
+            line-height: 1.5;
+        }
+
+        .admin-box ul {
+            list-style: disc inside;
+            color: #555;
+            padding-left: 0;
+        }
+
+        .admin-box li {
+            margin-bottom: 0.5rem;
+        }
+
+        .admin-note {
+            margin-top: 0.75rem;
+            color: #777;
+            font-size: 0.95rem;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--secondary);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .about-image {
+                order: -1;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .logo {
+                margin-bottom: 1rem;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0.5rem;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .mobile-menu {
+                display: block;
+                position: absolute;
+                top: 20px;
+                right: 20px;
+            }
+            
+            nav {
+                width: 100%;
+                display: none;
+            }
+            
+            nav.active {
+                display: block;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                margin-top: 1rem;
+            }
+            
+            nav ul li {
+                margin: 0.5rem 0;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.27.0/dist/supabase.min.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <!-- Placeholder for school logo -->
+                <img src="https://via.placeholder.com/60" alt="MerrylandFriends School Logo">
+                <div>
+                    <h1>MERRYLANDFRIENDS SCHOOL</h1>
+                    <span>Mairo Nne, Nyahururu</span>
+                </div>
+            </div>
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#programs">Programs</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#activities">Activities</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="#admin">Admin</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h2>Welcome to MerrylandFriends School</h2>
+            <p>Providing quality education from Playgroup to Grade 9 in a nurturing and stimulating environment.</p>
+            <a href="#about" class="btn">Learn More</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>About Our School</h2>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>MerrylandFriends School is a premier educational institution located in Mairo Nne, Nyahururu along the Nyahururu-Nyeri Road. We are committed to providing a holistic education that nurtures young minds from Playgroup through Grade 9.</p>
+                    <p>Our dedicated staff, modern facilities, and child-centered approach create an environment where students can thrive academically, socially, and emotionally.</p>
+                    <p>At MerrylandFriends, we believe in fostering curiosity, creativity, and character development in every child, preparing them for future success while instilling strong moral values.</p>
+                </div>
+                <div class="about-image">
+                    <img src="merry.jpeg" alt="MerrylandFriends School Campus">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programs Section -->
+    <section id="programs">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Programs</h2>
+            </div>
+            <div class="programs-grid">
+                <div class="program-card">
+                    <div class="program-image">
+                        <img src="playgroup.jpeg" alt="Playgroup Program">
+                    </div>
+                    <div class="program-info">
+                        <h3>Playgroup</h3>
+                        <p>Our playgroup program focuses on early childhood development through play-based learning and socialization activities.</p>
+                    </div>
+                </div>
+                <div class="program-card">
+                    <div class="program-image">
+                        <img src="pp1.jpeg" alt="PP1 Program">
+                    </div>
+                    <div class="program-info">
+                        <h3>PP1</h3>
+                        <p>Pre-Primary 1 introduces structured learning while maintaining a playful approach to education.</p>
+                    </div>
+                </div>
+                <div class="program-card">
+                    <div class="program-image">
+                        <img src="pp2.jpeg" alt="PP2 Program">
+                    </div>
+                    <div class="program-info">
+                        <h3>PP2</h3>
+                        <p>Pre-Primary 2 prepares children for primary education with a balanced curriculum of academics and activities.</p>
+                    </div>
+                </div>
+                <div class="program-card">
+                    <div class="program-image">
+                        <img src="primary.png" alt="Primary Program">
+                    </div>
+                    <div class="program-info">
+                        <h3>Grade 1 - 9</h3>
+                        <p>Our primary program offers comprehensive education following the national curriculum with innovative teaching methods.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery">
+        <div class="container">
+            <div class="section-title">
+                <h2>School Gallery</h2>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="building.jpeg" alt="School Building">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="class.jpeg" alt="Classroom">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="ground.jpeg" alt="Playground">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="class-students.jpeg" alt="Students in Class">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="chemistry.jpeg" alt="Science Lab">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="libary.jpeg" alt="Library">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Activities Section -->
+    <section id="activities">
+        <div class="container">
+            <div class="section-title">
+                <h2>Clubs & Activities</h2>
+            </div>
+            <div class="activities-tabs">
+                <button class="tab-btn active" data-tab="sports">Sports</button>
+                <button class="tab-btn" data-tab="clubs">Clubs</button>
+                <button class="tab-btn" data-tab="arts">Arts & Culture</button>
+                <button class="tab-btn" data-tab="academic">Academic</button>
+            </div>
+            <div class="tab-content active" id="sports">
+                <div class="activities-grid">
+                    <div class="activity-card">
+                        <div class="activity-image">
+                            <img src="soccer.jpeg" alt="Football Team">
+                        </div>
+                        <div class="activity-info">
+                            <h3>Football</h3>
+                            <p>Our football team participates in local tournaments and emphasizes teamwork and sportsmanship.</p>
+                        </div>
+                    </div>
+                    <div class="activity-card">
+                        <div class="activity-image">
+                            <img src="athletics.jpeg" alt="Athletics">
+                        </div>
+                        <div class="activity-info">
+                            <h3>Athletics</h3>
+                            <p>Track and field activities that help students develop physical fitness and competitive spirit.</p>
+                        </div>
+                    </div>
+                    <div class="activity-card">
+                        <div class="activity-image">
+                            <img src="nartball.jpeg" alt="Netball">
+                        </div>
+                        <div class="activity-info">
+                            <h3>Netball</h3>
+                            <p>Our netball team has won several local competitions and promotes female participation in sports.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tab-content" id="clubs">
+                <div class="activities-grid">
+                    <div class="activity-card">
+                        <div class="activity-image">
+                            <img src="science-club.jpeg" alt="Science Club">
+                        </div>
+                        <div class="activity-info">
+                            <h3>Science Club</h3>
+                            <p>Hands-on experiments and projects that spark curiosity about the natural world.</p>
+                        </div>
+                    </div>
+                    <div class="activity-card">
+                        <div class="activity-image">
+                            <img src="debate.jpeg" alt="Debate Club">
+                        </div>
+                        <div class="activity-info">
+                            <h3>Debate Club</h3>
+                            <p>Developing public speaking and critical thinking skills through structured debates.</p>
+                        </div>
+                    </div>
+                    <div class="activity-card">
+                        <div class="activity-image">
+                            <img src="environment.jpeg" alt="Environmental Club">
+                        </div>
+                        <div class="activity-info">
+                            <h3>Environmental Club</h3>
+                            <p>Promoting environmental awareness and sustainability through practical projects.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tab-content" id="arts">
+                <div class="activities-grid">
+                    <div class="activity-card">
+                        <div class="activity-image">
+                            <img src="music.jpeg" alt="Music Club">
+                        </div>
+                        <div class="activity-info">
+                            <h3>Music Club</h3>
+                            <p>Exploring various musical instruments and vocal techniques in group performances.</p>
+                        </div>
+                    </div>
+                    <div class="activity-card">
+                        <div class="activity-image">
+                            <img src="drama.jpeg" alt="Drama Club">
+                        </div>
+                        <div class="activity-info">
+                            <h3>Drama Club</h3>
+                            <p>Building confidence and creativity through theatrical productions and performances.</p>
+                        </div>
+                    </div>
+                    <div class="activity-card">
+                        <div class="activity-image">
+                            <img src="art.jpeg" alt="Art Club">
+                        </div>
+                        <div class="activity-info">
+                            <h3>Art Club</h3>
+                            <p>Expressing creativity through various visual art mediums and techniques.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tab-content" id="academic">
+                <div class="activities-grid">
+                    <div class="activity-card">
+                        <div class="activity-image">
+                            <img src="math.jpeg" alt="Math Club">
+                        </div>
+                        <div class="activity-info">
+                            <h3>Math Club</h3>
+                            <p>Engaging mathematical puzzles and competitions to develop problem-solving skills.</p>
+                        </div>
+                    </div>
+                    <div class="activity-card">
+                        <div class="activity-image">
+                            <img src="reading.jpeg" alt="Reading Club">
+                        </div>
+                        <div class="activity-info">
+                            <h3>Reading Club</h3>
+                            <p>Promoting literacy and love for reading through book discussions and author studies.</p>
+                        </div>
+                    </div>
+                    <div class="activity-card">
+                        <div class="activity-image">
+                            <img src="fair.jpeg" alt="Science Fair">
+                        </div>
+                        <div class="activity-info">
+                            <h3>Science Fair</h3>
+                            <p>Annual event showcasing student scientific projects and innovations.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Admin Section -->
+    <section id="admin" class="admin-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Admin Portal</h2>
+            </div>
+            <div class="admin-container">
+                <div class="admin-box" id="admin-login-box">
+                    <h3>Admin Login</h3>
+                    <p>Enter your admin credentials to continue.</p>
+                    <form id="admin-login-form">
+                        <input type="text" id="admin-username" placeholder="Username" required>
+                        <input type="password" id="admin-password" placeholder="Password" required>
+                        <button type="submit" class="btn">Login</button>
+                    </form>
+                    <p class="admin-message" id="admin-login-error" aria-live="polite"></p>
+                </div>
+
+                <div class="admin-box hidden" id="admin-dashboard">
+                    <h3>Admin Dashboard</h3>
+                    <div class="admin-panel">
+                        <div class="admin-panel-item">
+                            <h4>Post Announcement</h4>
+                            <form id="announcement-form">
+                                <textarea id="announcement-text" placeholder="Write an announcement..." required></textarea>
+                                <button type="submit" class="btn">Save Announcement</button>
+                            </form>
+                        </div>
+                        <div class="admin-panel-item">
+                            <h4>Upcoming School Event</h4>
+                            <form id="event-form">
+                                <textarea id="event-text" placeholder="Describe the upcoming event..." required></textarea>
+                                <button type="submit" class="btn">Save Event</button>
+                            </form>
+                        </div>
+                        <div class="admin-panel-item">
+                            <h4>Message to Specific Class</h4>
+                            <form id="class-message-form">
+                                <select id="class-select" required>
+                                    <option value="">Choose class</option>
+                                    <option>Playgroup</option>
+                                    <option>PP1</option>
+                                    <option>PP2</option>
+                                    <option>Grade 1</option>
+                                    <option>Grade 2</option>
+                                    <option>Grade 3</option>
+                                    <option>Grade 4</option>
+                                    <option>Grade 5</option>
+                                    <option>Grade 6</option>
+                                    <option>Grade 7</option>
+                                    <option>Grade 8</option>
+                                    <option>Grade 9</option>
+                                </select>
+                                <textarea id="class-message-text" placeholder="Write a message for the selected class..." required></textarea>
+                                <button type="submit" class="btn">Send Message</button>
+                            </form>
+                        </div>
+                        <div class="admin-panel-item">
+                            <h4>Message to Parent</h4>
+                            <form id="parent-message-form">
+                                <input type="text" id="parent-from" value="0741544673" readonly style="background:#f0f0f0;" title="Sender number (read-only)">
+                                <input type="text" id="parent-phone" placeholder="Parent WhatsApp number (e.g. +2547XXXXXXXX)" required>
+                                <input type="text" id="parent-name" placeholder="Parent / Student name (optional)">
+                                <textarea id="parent-message-text" placeholder="Write the message to send to the parent..." required></textarea>
+                                <div style="display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center;">
+                                    <button type="submit" class="btn">Send via WhatsApp</button>
+                                    <button type="button" id="save-parent-message" class="btn" style="background:#2a9d8f;">Save to Admin Posts</button>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="admin-panel-item">
+                            <h4>Upload Files</h4>
+                            <form id="file-upload-form">
+                                <input type="file" id="admin-file-upload" multiple>
+                                <button type="submit" class="btn">Upload Files</button>
+                            </form>
+                            <div id="file-upload-result"></div>
+                        </div>
+                    </div>
+                    <div class="admin-output">
+                        <h4>Saved Admin Posts</h4>
+                        <div id="admin-post-list">
+                            <p>No admin content added yet.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contact Us</h2>
+            </div>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Get In Touch</h3>
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <p><strong>Address:</strong><br>Mairo Nne, Nyahururu<br>Nyahururu-Nyeri Road</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <p><strong>Phone:</strong><br>+254 XXX XXX XXX</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <p><strong>Email:</strong><br>info@merrylandfriends.sc.ke</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="map">
+                        <!-- Google Maps embed with accessible title/label -->
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.392631362896!2d36.366667!3d-0.036944!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMMKwMDInMTMuMCJTIDM2wrAyMicwMC4wIkU!5e0!3m2!1sen!2ske!4v1620000000000!5m2!1sen!2ske"
+                                title="Mairo Nne, Nyahururu - Nyahururu-Nyeri Road"
+                                aria-label="Mairo Nne, Nyahururu; Nyahururu-Nyeri Road"
+                                allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <h3>Send Us a Message</h3>
+                    <form>
+                        <input type="text" placeholder="Your Name" required>
+                        <input type="email" placeholder="Your Email" required>
+                        <input type="text" placeholder="Subject">
+                        <textarea placeholder="Your Message" required></textarea>
+                        <button type="submit" class="btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-col">
+                    <h3>MerrylandFriends School</h3>
+                    <p>Providing quality education from Playgroup to Grade 9 in a nurturing and stimulating environment.</p>
+                     <div class="social-links">
+                       
+                        <a href="https://www.linkedin.com/in/moreen-mutero-6ba2bb292" target="_blank" rel="noopener" aria-label="LinkedIn">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                        <a href="https://www.facebook.com/share/1EYpqgMTPA/" target="_blank" rel="noopener" aria-label="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://www.tiktok.com/@moh38314?_t=ZM-90jfJPawiia&_r=1" target="_blank" rel="noopener" aria-label="TikTok">
+                            <i class="fab fa-tiktok"></i>
+                        </a>
+                        <a href="https://instagram.com/moreenmutero" target="_blank" rel="noopener" aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#programs">Programs</a></li>
+                        <li><a href="#gallery">Gallery</a></li>
+                        <li><a href="#activities">Activities</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Programs</h3>
+                    <ul>
+                        <li><a href="#">Playgroup</a></li>
+                        <li><a href="#">PP1</a></li>
+                        <li><a href="#">PP2</a></li>
+                        <li><a href="#">Grade 1-4</a></li>
+                        <li><a href="#">Grade 5-9</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contact Info</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Mairo Nne, Nyahururu</li>
+                        <li><i class="fas fa-phone"></i> +254 XXX XXX XXX</li>
+                        <li><i class="fas fa-envelope"></i> info@merrylandfriends.sc.ke</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 MerrylandFriends School. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            document.querySelector('nav').classList.toggle('active');
+        });
+
+        // Tab Functionality
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all buttons and contents
+                tabBtns.forEach(b => b.classList.remove('active'));
+                tabContents.forEach(c => c.classList.remove('active'));
+                
+                // Add active class to clicked button
+                btn.classList.add('active');
+                
+                // Show corresponding content
+                const tabId = btn.getAttribute('data-tab');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    document.querySelector('nav').classList.remove('active');
+                }
+            });
+        });
+
+        // Admin login and dashboard functionality
+        const adminCredentials = {
+            username: 'MerrylandFriends',
+            password: 'Merry@123friends'
+        };
+
+        const STORAGE_KEY = 'merryland-admin-data';
+
+        function isValidAdminLogin(inputUsername, inputPassword) {
+            const normalizedUsername = inputUsername.trim().toLowerCase().replace(/\s+/g, '');
+            const normalizedExpectedUsername = adminCredentials.username.toLowerCase().replace(/\s+/g, '');
+            const normalizedPassword = inputPassword.trim();
+
+            return normalizedUsername === normalizedExpectedUsername && normalizedPassword === adminCredentials.password;
+        }
+
+        function loadAdminData() {
+            try {
+                return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+            } catch (error) {
+                console.error('Unable to load admin data.', error);
+                return {};
+            }
+        }
+
+        function saveAdminData(data) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        }
+
+        function renderAdminData() {
+            const data = loadAdminData();
+            const announcements = Array.isArray(data.announcements) ? data.announcements : [];
+            const events = Array.isArray(data.events) ? data.events : [];
+            const messages = Array.isArray(data.messages) ? data.messages : [];
+            const files = Array.isArray(data.files) ? data.files : [];
+
+            const adminPostList = document.getElementById('admin-post-list');
+            if (!adminPostList) return;
+
+            const items = [
+                ...announcements.map(item => `<div class="admin-post"><strong>${new Date(item.created_at).toLocaleDateString()}</strong><p>${item.content}</p></div>`),
+                ...events.map(item => `<div class="admin-post"><strong>Event - ${new Date(item.created_at).toLocaleDateString()}</strong><p>${item.content}</p></div>`),
+                ...messages.map(item => `<div class="admin-post"><strong>${item.class_name}</strong><p>${item.content}</p></div>`),
+                ...files.map(item => `<div class="admin-post"><strong>${item.name}</strong><p><a href="${item.public_url}" target="_blank" rel="noopener">Open file</a></p></div>`),
+                ...(Array.isArray(data.parent_messages) ? data.parent_messages.map(pm => `<div class="admin-post"><strong>From: ${pm.from} — To: ${pm.to}${pm.name ? ' (' + pm.name + ')' : ''}</strong><p>${pm.content}</p></div>`) : [])
+            ];
+
+            adminPostList.innerHTML = items.length
+                ? items.join('')
+                : '<p>No admin content added yet.</p>';
+        }
+
+        async function fetchAdminData() {
+            renderAdminData();
+        }
+
+        async function saveAnnouncement(text) {
+            const data = loadAdminData();
+            data.announcements = Array.isArray(data.announcements) ? data.announcements : [];
+            data.announcements.unshift({ content: text, created_at: new Date().toISOString() });
+            saveAdminData(data);
+            await fetchAdminData();
+        }
+
+        async function saveEvent(text) {
+            const data = loadAdminData();
+            data.events = Array.isArray(data.events) ? data.events : [];
+            data.events.unshift({ content: text, created_at: new Date().toISOString() });
+            saveAdminData(data);
+            await fetchAdminData();
+        }
+
+        async function saveClassMessage(className, text) {
+            const data = loadAdminData();
+            data.messages = Array.isArray(data.messages) ? data.messages : [];
+            data.messages.unshift({ class_name: className, content: text, created_at: new Date().toISOString() });
+            saveAdminData(data);
+            await fetchAdminData();
+        }
+
+        async function saveUploadedFiles(files) {
+            const data = loadAdminData();
+            data.files = Array.isArray(data.files) ? data.files : [];
+
+            const uploaded = files.map(file => {
+                const publicUrl = URL.createObjectURL(file);
+                return { name: file.name, public_url: publicUrl };
+            });
+
+            data.files.unshift(...uploaded);
+            saveAdminData(data);
+            await fetchAdminData();
+            return uploaded.map(item => item.public_url);
+        }
+
+        async function showAdminPanel() {
+            adminLoginError.textContent = '';
+            adminLoginBox.classList.add('hidden');
+            adminDashboard.classList.remove('hidden');
+            await fetchAdminData();
+            adminDashboard.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        const adminLoginForm = document.getElementById('admin-login-form');
+        const adminLoginError = document.getElementById('admin-login-error');
+        const adminLoginBox = document.getElementById('admin-login-box');
+        const adminDashboard = document.getElementById('admin-dashboard');
+        const fileUploadResult = document.getElementById('file-upload-result');
+
+        adminLoginForm.addEventListener('submit', async event => {
+            event.preventDefault();
+            const username = document.getElementById('admin-username').value.trim();
+            const password = document.getElementById('admin-password').value.trim();
+
+            if (isValidAdminLogin(username, password)) {
+                await showAdminPanel();
+            } else {
+                adminLoginError.textContent = 'Invalid username or password. Use username "MerrylandFriends" and password "Merry@123friends".';
+            }
+        });
+
+        document.getElementById('announcement-form').addEventListener('submit', async event => {
+            event.preventDefault();
+            const text = document.getElementById('announcement-text').value.trim();
+            if (!text) return;
+            try {
+                await saveAnnouncement(text);
+                document.getElementById('announcement-text').value = '';
+            } catch (error) {
+                console.error(error);
+                alert('Unable to save announcement.');
+            }
+        });
+
+        document.getElementById('event-form').addEventListener('submit', async event => {
+            event.preventDefault();
+            const text = document.getElementById('event-text').value.trim();
+            if (!text) return;
+            try {
+                await saveEvent(text);
+                document.getElementById('event-text').value = '';
+            } catch (error) {
+                console.error(error);
+                alert('Unable to save event.');
+            }
+        });
+
+        document.getElementById('class-message-form').addEventListener('submit', async event => {
+            event.preventDefault();
+            const target = document.getElementById('class-select').value;
+            const text = document.getElementById('class-message-text').value.trim();
+            if (!target || !text) return;
+            try {
+                await saveClassMessage(target, text);
+                document.getElementById('class-message-text').value = '';
+                document.getElementById('class-select').value = '';
+            } catch (error) {
+                console.error(error);
+                alert('Unable to save class message.');
+            }
+        });
+
+        document.getElementById('file-upload-form').addEventListener('submit', async event => {
+            event.preventDefault();
+            const files = document.getElementById('admin-file-upload').files;
+            if (files.length === 0) {
+                fileUploadResult.textContent = 'Please select one or more files to upload.';
+                return;
+            }
+            try {
+                const uploaded = await saveUploadedFiles(files);
+                fileUploadResult.innerHTML = `<p><strong>Uploaded files:</strong> ${uploaded.join(', ')}</p>`;
+                document.getElementById('admin-file-upload').value = '';
+            } catch (error) {
+                console.error(error);
+                alert('Unable to upload files.');
+            }
+        });
+
+        // Parent message: send via WhatsApp and/or save to admin posts
+        document.getElementById('parent-message-form').addEventListener('submit', async event => {
+            event.preventDefault();
+            const phone = document.getElementById('parent-phone').value.trim();
+            const name = document.getElementById('parent-name').value.trim();
+            const text = document.getElementById('parent-message-text').value.trim();
+            if (!phone || !text) return;
+
+            // Prepare message text (include name if provided)
+            const messageBody = name ? `Dear ${name}, ${text}` : text;
+
+            // Save a copy to admin posts (parent_messages)
+            try {
+                const data = loadAdminData();
+                data.parent_messages = Array.isArray(data.parent_messages) ? data.parent_messages : [];
+                const from = document.getElementById('parent-from') ? document.getElementById('parent-from').value.trim() : '0741544673';
+                data.parent_messages.unshift({ from, to: phone, name: name || null, content: text, created_at: new Date().toISOString() });
+                saveAdminData(data);
+                await fetchAdminData();
+            } catch (err) {
+                console.error('Unable to save parent message locally.', err);
+            }
+
+            // Open WhatsApp web (or app) with prefilled message
+            try {
+                const encoded = encodeURIComponent(messageBody);
+                // Normalize phone: remove spaces and leading zeros if necessary
+                const normalizedPhone = phone.replace(/[^+0-9]/g, '');
+                const whatsappUrl = `https://wa.me/${normalizedPhone.replace(/\+/g, '')}?text=${encoded}`;
+                window.open(whatsappUrl, '_blank');
+                document.getElementById('parent-message-text').value = '';
+                document.getElementById('parent-phone').value = '';
+                document.getElementById('parent-name').value = '';
+            } catch (err) {
+                console.error('Unable to open WhatsApp link.', err);
+                alert('Unable to open WhatsApp. Please check the phone number format.');
+            }
+        });
+
+        // Save parent message manually to admin posts without sending
+        document.getElementById('save-parent-message').addEventListener('click', async () => {
+            const phone = document.getElementById('parent-phone').value.trim();
+            const name = document.getElementById('parent-name').value.trim();
+            const text = document.getElementById('parent-message-text').value.trim();
+            if (!phone || !text) return alert('Provide phone and message before saving.');
+
+            try {
+                const data = loadAdminData();
+                data.parent_messages = Array.isArray(data.parent_messages) ? data.parent_messages : [];
+                const from = document.getElementById('parent-from') ? document.getElementById('parent-from').value.trim() : '0741544673';
+                data.parent_messages.unshift({ from, to: phone, name: name || null, content: text, created_at: new Date().toISOString() });
+                saveAdminData(data);
+                await fetchAdminData();
+                document.getElementById('parent-message-text').value = '';
+                document.getElementById('parent-phone').value = '';
+                document.getElementById('parent-name').value = '';
+                alert('Parent message saved to admin posts.');
+            } catch (err) {
+                console.error('Unable to save parent message.', err);
+                alert('Unable to save parent message.');
+            }
+        });
+    </script>
+</body>
+</html>
